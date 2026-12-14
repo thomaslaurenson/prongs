@@ -6,8 +6,6 @@ VERSION   := $(shell git describe --tags --always --dirty --match 'v*' 2>/dev/nu
 LDFLAGS   := -s -w -X $(MODULE)/cmd.Version=$(VERSION)
 GOIMPORTS := go run golang.org/x/tools/cmd/goimports@latest -local $(MODULE)
 
-TAG ?= $(shell git describe --tags --abbrev=0 --match 'v*' 2>/dev/null)
-
 ##@ BUILD
 
 .PHONY: help
@@ -24,6 +22,14 @@ build: ## Build the prongs binary into dist/
 snapshot: ## Build snapshot binaries with goreleaser, as release.yml would
 	@goreleaser build --snapshot --clean
 
+.PHONY: docker_build
+docker_build: ## Build the prongs container image
+	@docker build -t $(BINARY) .
+
+.PHONY: docker_run
+docker_run: ## Run the container image against scanme.nmap.org
+	@docker run --rm -e TARGET_CIDRS=45.33.32.156/32 $(BINARY) scan --all
+
 ##@ TEST
 
 .PHONY: test
@@ -36,8 +42,7 @@ test_integration: ## Run the integration tests too (needs PRONGS_TEST_HOST)
 
 .PHONY: test_coverage
 test_coverage: ## Run tests with a coverage report (internal/ only; cmd/ is wiring)
-	@go test -race -count=1 -tags=integration -coverpkg=./internal/... \
-		-coverprofile=coverage.out ./...
+	@go test -race -count=1 -tags=integration -coverpkg=./internal/... -coverprofile=coverage.out ./...
 	@go tool cover -func=coverage.out
 	@rm coverage.out
 
@@ -49,7 +54,8 @@ format: ## Format all Go source and group imports
 
 .PHONY: check_format
 check_format: ## Fail if any file needs formatting
-	@out="$$($(GOIMPORTS) -l .)"; test -z "$$out" || { printf 'not formatted:\n%s\n' "$$out"; exit 1; }
+	@out="$$($(GOIMPORTS) -l .)"; \
+	test -z "$$out" || { printf 'Unformatted Go files:\n%s\n' "$$out" >&2; exit 1; }
 
 .PHONY: check_mod
 check_mod: ## Fail if go.mod/go.sum are not tidy
@@ -73,16 +79,6 @@ check_all: check_format check_mod vet check_cross ## Run all static checks
 .PHONY: vuln
 vuln: ## Scan for known vulnerabilities reachable from this code
 	@go run golang.org/x/vuln/cmd/govulncheck@latest ./...
-
-##@ DOCKER
-
-.PHONY: docker_build
-docker_build: ## Build the prongs container image
-	@docker build -t $(BINARY) .
-
-.PHONY: docker_run
-docker_run: ## Run the container image against scanme.nmap.org
-	@docker run --rm -e TARGET_CIDRS=45.33.32.156/32 $(BINARY) scan --all
 
 ##@ GET
 
