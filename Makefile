@@ -22,14 +22,6 @@ build: ## Build the prongs binary into dist/
 snapshot: ## Build snapshot binaries with goreleaser, as release.yml would
 	@goreleaser build --snapshot --clean
 
-.PHONY: docker_build
-docker_build: ## Build the prongs container image
-	@docker build -t $(BINARY) .
-
-.PHONY: docker_run
-docker_run: ## Run the container image against scanme.nmap.org
-	@docker run --rm -e TARGET_CIDRS=45.33.32.156/32 $(BINARY) scan --all
-
 ##@ TEST
 
 .PHONY: test

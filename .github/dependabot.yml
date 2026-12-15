@@ -15,10 +15,3 @@ updates:
       - "dependencies"
     assignees:
       - "thomaslaurenson"
-
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: weekly
-    assignees:
-      - "thomaslaurenson"
