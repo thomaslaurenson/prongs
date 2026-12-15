@@ -1,7 +1,5 @@
 version: 2
-
 updates:
-
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -15,12 +13,5 @@ updates:
       interval: weekly
     labels:
       - "dependencies"
-    assignees:
-      - "thomaslaurenson"
-
-  - package-ecosystem: docker
-    directory: /
-    schedule:
-      interval: weekly
     assignees:
       - "thomaslaurenson"
