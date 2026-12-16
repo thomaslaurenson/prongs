@@ -89,6 +89,7 @@ func TestScanRejectsBadInput(t *testing.T) {
 			if err == nil {
 				t.Fatalf("args %v returned nil error", tc.args)
 			}
+			// The message is the check: it names the input the user has to fix
 			if !strings.Contains(err.Error(), tc.wantInErr) {
 				t.Errorf("error = %q, want it to name %q", err, tc.wantInErr)
 			}
@@ -112,6 +113,7 @@ func TestScanTargetFileIsRead(t *testing.T) {
 	if err == nil {
 		t.Fatal("invalid entry in targets file returned nil error")
 	}
+	// The message is the check: it names the target the user has to fix
 	if !strings.Contains(err.Error(), "10.0.0.0/33") {
 		t.Errorf("error = %q, want it to name the invalid entry", err)
 	}
@@ -125,6 +127,7 @@ func TestScanEmptyTargetFile(t *testing.T) {
 	if err == nil {
 		t.Fatal("empty targets file returned nil error")
 	}
+	// The message is the check: it names the file the user has to fix
 	if !strings.Contains(err.Error(), path) {
 		t.Errorf("error = %q, want it to name the file", err)
 	}
@@ -233,6 +236,7 @@ func TestScanTargetEnvFallback(t *testing.T) {
 		if err == nil {
 			t.Fatal("invalid environment target returned nil error")
 		}
+		// The message is the check: it names the target the user has to fix
 		if !strings.Contains(err.Error(), "10.0.0.0/33") {
 			t.Errorf("error = %q, want it to name the environment target", err)
 		}
@@ -245,6 +249,7 @@ func TestScanTargetEnvFallback(t *testing.T) {
 		if err == nil {
 			t.Fatal("no target source returned nil error")
 		}
+		// The message is the check: it names the variable the targets came from
 		if !strings.Contains(err.Error(), targetEnv) {
 			t.Errorf("error = %q, want it to name %s", err, targetEnv)
 		}

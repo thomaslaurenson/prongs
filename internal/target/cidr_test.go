@@ -129,6 +129,7 @@ func TestExpandInvalid(t *testing.T) {
 				t.Fatalf("Expand(%q) returned nil error", tc.input)
 			}
 			// The message has to name the offending entry: a scan may pass hundreds.
+			// The message is the check: it names the target the user has to fix
 			if !strings.Contains(err.Error(), tc.input) {
 				t.Errorf("error = %q, want it to name %q", err, tc.input)
 			}
