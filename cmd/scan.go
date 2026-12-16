@@ -36,10 +36,9 @@ environment variable (comma-separated) is used as a fallback.
 
 Findings go to stdout, one per line. Progress and diagnostics go to stderr,
 and progress is suppressed when stderr is not a terminal, so a redirected run
-captures the findings and nothing else.
+captures the findings and nothing else.`
 
-Examples:
-  # Run one scanner against a single network
+const scanExample = `  # Run one scanner against a single network
   prongs scan --scanner password-ssh --target 192.168.0.0/24
 
   # Run all default scanners against multiple networks
@@ -71,10 +70,11 @@ func (a *App) newScanCmd() *cobra.Command {
 	)
 
 	c := &cobra.Command{
-		Use:   "scan",
-		Short: "Run scanners against target CIDRs",
-		Long:  scanLong,
-		Args:  cobra.NoArgs,
+		Use:     "scan",
+		Short:   "Run scanners against target CIDRs",
+		Long:    scanLong,
+		Example: scanExample,
+		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			logger := newLogger(cmd.ErrOrStderr(), a.debug)
 

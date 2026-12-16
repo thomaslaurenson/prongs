@@ -180,6 +180,7 @@ func TestResolveEmptyFile(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected error for a file with no entries, got nil")
 	}
+	// The message is the check: it names the file the user has to fix
 	if !strings.Contains(err.Error(), path) {
 		t.Errorf("error = %q, want it to name the file", err)
 	}
