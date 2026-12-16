@@ -54,7 +54,7 @@ func NewRootCmd(out, errw io.Writer) *cobra.Command {
 	root.SetOut(out)
 	root.SetErr(errw)
 
-	root.PersistentFlags().BoolVar(&a.debug, "debug", false, "log diagnostics to stderr")
+	root.PersistentFlags().BoolVar(&a.debug, "debug", false, "write diagnostics to stderr")
 
 	root.AddCommand(
 		a.newScanCmd(),
